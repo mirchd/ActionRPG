@@ -27,6 +27,8 @@
 
 #include "HoudiniPublicAPIAssetWrapper.h"
 
+#include "UObject/Script.h"
+
 #include "HoudiniAsset.h"
 #include "HoudiniAssetActor.h"
 #include "HoudiniAssetComponent.h"
@@ -1335,7 +1337,7 @@ UHoudiniPublicAPIAssetWrapper::SetFloatParameterValue_Implementation(FName InPar
 		if (!IsValid(FloatParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1354,7 +1356,7 @@ UHoudiniPublicAPIAssetWrapper::SetFloatParameterValue_Implementation(FName InPar
 		if (!IsValid(ColorParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1408,7 +1410,7 @@ UHoudiniPublicAPIAssetWrapper::GetFloatParameterValue_Implementation(FName InPar
 		if (!IsValid(FloatParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1427,7 +1429,7 @@ UHoudiniPublicAPIAssetWrapper::GetFloatParameterValue_Implementation(FName InPar
 		if (!IsValid(ColorParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1462,7 +1464,7 @@ UHoudiniPublicAPIAssetWrapper::SetColorParameterValue_Implementation(FName InPar
 		if (!IsValid(ColorParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1499,7 +1501,7 @@ UHoudiniPublicAPIAssetWrapper::GetColorParameterValue_Implementation(FName InPar
 		if (!IsValid(ColorParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1526,7 +1528,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(IntParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1545,7 +1547,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(ChoiceParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1557,7 +1559,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(MultiParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1575,7 +1577,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(ToggleParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1587,7 +1589,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(FolderParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1609,7 +1611,7 @@ UHoudiniPublicAPIAssetWrapper::SetIntParameterValue_Implementation(FName InParam
 		if(!IsValid(BSParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 		bDidChangeValue = BSParam->SetValue(InValue);
@@ -1663,7 +1665,7 @@ UHoudiniPublicAPIAssetWrapper::GetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(ChoiceParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1676,7 +1678,7 @@ UHoudiniPublicAPIAssetWrapper::GetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(MultiParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1689,7 +1691,7 @@ UHoudiniPublicAPIAssetWrapper::GetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(ToggleParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1702,7 +1704,7 @@ UHoudiniPublicAPIAssetWrapper::GetIntParameterValue_Implementation(FName InParam
 		if (!IsValid(FolderParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1738,7 +1740,7 @@ UHoudiniPublicAPIAssetWrapper::SetBoolParameterValue_Implementation(FName InPara
 		if (!IsValid(ToggleParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1750,7 +1752,7 @@ UHoudiniPublicAPIAssetWrapper::SetBoolParameterValue_Implementation(FName InPara
 		if (!IsValid(FolderParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1793,7 +1795,7 @@ UHoudiniPublicAPIAssetWrapper::GetBoolParameterValue_Implementation(FName InPara
 		if (!IsValid(ToggleParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1806,7 +1808,7 @@ UHoudiniPublicAPIAssetWrapper::GetBoolParameterValue_Implementation(FName InPara
 		if (!IsValid(FolderParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1833,7 +1835,7 @@ UHoudiniPublicAPIAssetWrapper::SetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(StringParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1877,7 +1879,7 @@ UHoudiniPublicAPIAssetWrapper::SetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(ChoiceParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1900,7 +1902,7 @@ UHoudiniPublicAPIAssetWrapper::SetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(FileParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1946,7 +1948,7 @@ UHoudiniPublicAPIAssetWrapper::GetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(StringParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1983,7 +1985,7 @@ UHoudiniPublicAPIAssetWrapper::GetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(ChoiceParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -1997,7 +1999,7 @@ UHoudiniPublicAPIAssetWrapper::GetStringParameterValue_Implementation(FName InPa
 		if (!IsValid(FileParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -2031,7 +2033,7 @@ UHoudiniPublicAPIAssetWrapper::SetAssetRefParameterValue_Implementation(FName In
 		if (!IsValid(StringParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -2083,7 +2085,7 @@ UHoudiniPublicAPIAssetWrapper::GetAssetRefParameterValue_Implementation(FName In
 		if (!IsValid(StringParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -2131,7 +2133,7 @@ UHoudiniPublicAPIAssetWrapper::SetRampParameterNumPoints_Implementation(FName In
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2141,7 +2143,7 @@ UHoudiniPublicAPIAssetWrapper::SetRampParameterNumPoints_Implementation(FName In
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2363,7 +2365,7 @@ UHoudiniPublicAPIAssetWrapper::GetRampParameterNumPoints_Implementation(FName In
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2373,7 +2375,7 @@ UHoudiniPublicAPIAssetWrapper::GetRampParameterNumPoints_Implementation(FName In
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2475,7 +2477,7 @@ UHoudiniPublicAPIAssetWrapper::SetFloatRampParameterPoints_Implementation(
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2623,7 +2625,7 @@ UHoudiniPublicAPIAssetWrapper::GetFloatRampParameterPoints_Implementation(
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2745,7 +2747,7 @@ UHoudiniPublicAPIAssetWrapper::SetColorRampParameterPoints_Implementation(
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2893,7 +2895,7 @@ UHoudiniPublicAPIAssetWrapper::GetColorRampParameterPoints_Implementation(
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -2978,7 +2980,7 @@ UHoudiniPublicAPIAssetWrapper::TriggerButtonParameter_Implementation(FName InBut
 		if (!IsValid(ButtonParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 
@@ -3688,7 +3690,7 @@ UHoudiniPublicAPIAssetWrapper::BakeOutputObjectAt_Implementation(
 		case EHoudiniOutputType::Invalid:
 		default:
 			SetErrorMessage(FString::Printf(
-				TEXT("BakeOutputObjectAt: unsupported output type (%d) for baking to CB."), OutputType));
+				TEXT("BakeOutputObjectAt: unsupported output type (%d) for baking to CB."), (int32)OutputType));
 			return false;
 	}
 
@@ -4196,25 +4198,37 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniCookableStateChange(UHoudiniCookab
 	if (InToState == EHoudiniAssetState::PreInstantiation)
 	{
 		if (OnPreInstantiationDelegate.IsBound())
+		{
+			FEditorScriptExecutionGuard ScriptGuard;
 			OnPreInstantiationDelegate.Broadcast(this);
+		}
 	}
 
 	if (InFromState == EHoudiniAssetState::Instantiating && InToState == EHoudiniAssetState::PreCook)
 	{
 		if (OnPostInstantiationDelegate.IsBound())
+		{
+			FEditorScriptExecutionGuard ScriptGuard;
 			OnPostInstantiationDelegate.Broadcast(this);
+		}
 	}
 
 	if (InFromState == EHoudiniAssetState::PreProcess)
 	{
 		if (OnPreProcessStateExitedDelegate.IsBound())
+		{
+			FEditorScriptExecutionGuard ScriptGuard;
 			OnPreProcessStateExitedDelegate.Broadcast(this);
+		}
 	}
 
 	if (InFromState == EHoudiniAssetState::Processing && InToState == EHoudiniAssetState::None)
 	{
 		if (OnPostProcessingDelegate.IsBound())
+		{
+			FEditorScriptExecutionGuard ScriptGuard;
 			OnPostProcessingDelegate.Broadcast(this);
+		}
 	}
 }
 
@@ -4233,7 +4247,10 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniCookablePostCook(UHoudiniCookable*
 	}
 
 	if (OnPostCookDelegate.IsBound())
+	{
+		FEditorScriptExecutionGuard ScriptGuard;
 		OnPostCookDelegate.Broadcast(this, bInCookSuccess);
+	}
 }
 
 void
@@ -4251,7 +4268,10 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniCookablePostBake(UHoudiniCookable*
 	}
 
 	if (OnPostBakeDelegate.IsBound())
+	{
+		FEditorScriptExecutionGuard ScriptGuard;
 		OnPostBakeDelegate.Broadcast(this, bInBakeSuccess);
+	}
 }
 
 void
@@ -4269,7 +4289,10 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniPDGAssetLinkTOPNetPostCook(UHoudin
 	}
 
 	if (OnPostPDGTOPNetworkCookDelegate.IsBound())
+	{
+		FEditorScriptExecutionGuard ScriptGuard;
 		OnPostPDGTOPNetworkCookDelegate.Broadcast(this, !bInAnyWorkItemsFailed);
+	}
 }
 
 void
@@ -4287,7 +4310,10 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniPDGAssetLinkPostBake(UHoudiniPDGAs
 	}
 
 	if (OnPostPDGBakeDelegate.IsBound())
+	{
+		FEditorScriptExecutionGuard ScriptGuard;
 		OnPostPDGBakeDelegate.Broadcast(this, bInBakeSuccess);
+	}
 }
 
 void
@@ -4300,7 +4326,10 @@ UHoudiniPublicAPIAssetWrapper::HandleOnHoudiniProxyMeshesRefinedGlobal(UHoudiniC
 		return;
 
 	if (OnProxyMeshesRefinedDelegate.IsBound())
+	{
+		FEditorScriptExecutionGuard ScriptGuard;
 		OnProxyMeshesRefinedDelegate.Broadcast(this, InResult);
+	}
 }
 
 UHoudiniParameter*
@@ -4356,7 +4385,7 @@ UHoudiniPublicAPIAssetWrapper::FindRampPointData(
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *InParam->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *InParam->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -4366,7 +4395,7 @@ UHoudiniPublicAPIAssetWrapper::FindRampPointData(
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *InParam->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *InParam->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -4623,7 +4652,7 @@ bool UHoudiniPublicAPIAssetWrapper::SetRampParameterPointValue(
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -4633,7 +4662,7 @@ bool UHoudiniPublicAPIAssetWrapper::SetRampParameterPointValue(
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -4840,7 +4869,7 @@ UHoudiniPublicAPIAssetWrapper::GetRampParameterPointValue(
 		if (!IsValid(FloatRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -4850,7 +4879,7 @@ UHoudiniPublicAPIAssetWrapper::GetRampParameterPointValue(
 		if (!IsValid(ColorRampParam))
 		{
 			SetErrorMessage(FString::Printf(
-				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), ParamType));
+				TEXT("Unexpected parameter class (%s) vs type (%d)"), *Param->GetClass()->GetName(), (int32)ParamType));
 			return false;
 		}
 	}
@@ -5058,7 +5087,7 @@ UHoudiniPublicAPIAssetWrapper::CreateAndPopulateAPIInput(const UHoudiniInput* In
 		// Deprecated input types
 		case EHoudiniInputType::Invalid:
 		default:
-			SetErrorMessage(FString::Printf(TEXT("GetInputAtIndex: Invalid input type %d"), InputType));
+			SetErrorMessage(FString::Printf(TEXT("GetInputAtIndex: Invalid input type %d"), (int32)InputType));
 			return false;
 	}
 	
